@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Tracker • Informasi Lengkap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0d0d1a;
+            --card: #151528;
+            --border: #252540;
+            --accent: #6366f1;
+            --accent2: #818cf8;
+            --green: #10b981;
+            --red: #ef4444;
+            --text: #e2e2f0;
+            --text2: #9090b0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(99,102,241,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(16,185,129,0.06) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p {
+            font-size: 13px;
+            color: var(--text2);
+            margin-top: 4px;
+        }
+
+        /* ============================================ */
+        /* RECAPTCHA CARD */
+        /* ============================================ */
+        .captcha-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            transition: all 0.5s ease;
+            overflow: hidden;
+            max-height: 500px;
+            opacity: 1;
+        }
+        .captcha-card.hidden {
+            max-height: 0;
+            opacity: 0;
+            padding: 0 24px;
+            margin-bottom: 0;
+            border-width: 0;
+            pointer-events: none;
+        }
+
+        .captcha-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .captcha-logo {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .captcha-title h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .captcha-title span {
+            font-size: 11px;
+            color: var(--text2);
+        }
+
+        .captcha-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 16px 0;
+        }
+
+        .captcha-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: var(--text2);
+            transition: all 0.3s;
+        }
+        .captcha-status i {
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        /* Slider */
+        .slider-container {
+            background: #1a1a35;
+            border-radius: 50px;
+            height: 54px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s;
+        }
+
+        .slider-bg {
+            position: absolute;
+            top: 0; left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, rgba(16,185,129,0.2), rgba(16,185,129,0.4));
+            border-radius: 50px;
+            transition: width 0.05s linear;
+            z-index: 0;
+        }
+
+        .slider-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            pointer-events: none;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-thumb {
+            position: absolute;
+            top: 4px; left: 4px;
+            width: 42px; height: 42px;
+            background: white;
+            border-radius: 50%;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            cursor: grab;
+            transition: box-shadow 0.3s, left 0.3s cubic-bezier(0.25,0.8,0.25,1.2);
+        }
+        .slider-thumb:active {
+            cursor: grabbing;
+            box-shadow: 0 8px 25px rgba(99,102,241,0.5);
+        }
+        .slider-thumb i {
+            transition: all 0.3s;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* ============================================ */
+        /* MAIN CONTENT */
+        /* ============================================ */
+        .main-content {
+            display: none;
+            animation: fadeUp 0.6s ease;
+        }
+        .main-content.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* IP Saya */
+        .my-ip {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .my-ip-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .my-ip-dot {
+            width: 10px; height: 10px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+            50% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+        }
+        .my-ip-label { font-size: 12px; color: var(--text2); }
+        .my-ip-value {
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: var(--green);
+        }
+        .btn-sm {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .btn-sm:hover {
+            border-color: var(--accent);
+            background: rgba(99,102,241,0.1);
+        }
+
+        /* Search */
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 14px 16px;
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .search-box input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(99,102,241,0.15);
+        }
+        .search-box input::placeholder { color: #555; }
+        .btn-search {
+            padding: 14px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .btn-search:hover {
+            background: #4f46e5;
+            box-shadow: 0 8px 25px rgba(99,102,241,0.3);
+        }
+
+        /* Quick IPs */
+        .quick-ips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .quick-ips span {
+            font-size: 11px;
+            color: var(--text2);
+            display: flex;
+            align-items: center;
+        }
+        .quick-ips button {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+        .quick-ips button:hover {
+            border-color: var(--accent);
+            color: white;
+            background: rgba(99,102,241,0.1);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            display: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .result-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            padding: 25px 24px;
+            text-align: center;
+            background: rgba(99,102,241,0.05);
+            border-bottom: 1px solid var(--border);
+        }
+        .flag-circle {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 12px;
+            border: 2px solid var(--border);
+            background: #1a1a30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flag-circle img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .flag-emoji { font-size: 48px; }
+        .result-ip {
+            font-size: 26px;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            color: #818cf8;
+            margin-bottom: 6px;
+        }
+        .result-isp {
+            font-size: 13px;
+            color: var(--text2);
+            background: rgba(99,102,241,0.1);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 15px;
+        }
+
+        .result-body { padding: 20px 24px; }
+
+        .section { margin-bottom: 20px; }
+        .section:last-child { margin-bottom: 0; }
+
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .info-grid.single { grid-template-columns: 1fr; }
+
+        .info-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            transition: all 0.3s;
+        }
+        .info-item:hover {
+            border-color: rgba(99,102,241,0.4);
+            background: rgba(99,102,241,0.03);
+        }
+        .info-item .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text2);
+            margin-bottom: 4px;
+        }
+        .info-item .value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            word-break: break-all;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: #4f46e5; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--accent); }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .loading.active { display: block; }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 10px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading p { font-size: 13px; color: var(--text2); }
+
+        /* Error */
+        .error-msg {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #ef4444;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+            margin-bottom: 16px;
+        }
+        .error-msg.active { display: block; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 99;
+            box-shadow: 0 20px 50px rgba(16,185,129,0.3);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 2.5s forwards;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(-50%) translateY(0); }
+            to { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+        }
+
+        @media (max-width: 400px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .result-ip { font-size: 20px; }
+            .search-box { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <span class="icon">🌍</span>
+            <h1>IP Tracker</h1>
+            <p id="headerSubtitle">Verifikasi dulu untuk melanjutkan</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- RECAPTCHA SLIDER -->
+        <!-- ============================================ -->
+        <div class="captcha-card" id="captchaCard">
+            <div class="captcha-header">
+                <div class="captcha-logo">🛡️</div>
+                <div class="captcha-title">
+                    <h3>Verifikasi Keamanan</h3>
+                    <span>Geser slider untuk membuka akses</span>
+                </div>
+            </div>
+            <div class="captcha-divider"></div>
+            <div class="captcha-status" id="captchaStatus">
+                <i class="fas fa-shield-alt"></i>
+                <span>Geser slider ke kanan untuk verifikasi</span>
+            </div>
+            <div class="slider-container" id="sliderContainer">
+                <div class="slider-bg" id="sliderBg"></div>
+                <div class="slider-text" id="sliderText">
+                    <span>▶▶▶</span> GESER UNTUK MEMBUKA <span>◀◀◀</span>
+                </div>
+                <div class="slider-thumb" id="sliderThumb">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- MAIN CONTENT -->
+        <!-- ============================================ -->
+        <div class="main-content" id="mainContent">
+
+            <!-- IP Saya -->
+            <div class="my-ip">
+                <div class="my-ip-left">
+                    <div class="my-ip-dot"></div>
+                    <div>
+                        <div class="my-ip-label">IP Anda</div>
+                        <div class="my-ip-value" id="myIP">Mendeteksi...</div>
+                    </div>
+                </div>
+                <button class="btn-sm" onclick="cekIPSaya()">Cek →</button>
+            </div>
+
+            <!-- Error -->
+            <div class="error-msg" id="errorMsg"></div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" id="ipInput" placeholder="Masukkan IP address...">
+                <button class="btn-search" onclick="cariIP()">🔍 Cari</button>
+            </div>
+
+            <!-- Quick IPs -->
+            <div class="quick-ips">
+                <span>Populer:</span>
+                <button onclick="quickSearch('8.8.8.8')">Google DNS</button>
+                <button onclick="quickSearch('1.1.1.1')">Cloudflare</button>
+                <button onclick="quickSearch('208.67.222.222')">OpenDNS</button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Mengambil data...</p>
+            </div>
+
+            <!-- Result -->
+            <div class="result-card" id="resultCard">
+                <div class="result-header">
+                    <div class="flag-circle" id="flagCircle">
+                        <span class="flag-emoji">🏳️</span>
+                    </div>
+                    <div class="result-ip" id="resultIP">---.---.---.---</div>
+                    <div class="result-isp" id="resultISP">-</div>
+                </div>
+
+                <div class="result-body">
+
+                    <!-- INFORMASI DEVICE -->
+                    <div class="section">
+                        <div class="section-title">📱 INFORMASI DEVICE</div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="label">Platform</div>
+                                <div class="value" id="info-platform">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">OS</div>
+                                <div class="value" id="info-os">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">Browser</div>
+                                <div class="value" id="info-browser">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">User Agent</div>
+                                <div class="value" id="info-ua" style="font-size:10px;">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INFORMASI INTI -->
+                    <div class="section">
+                        <div class="section-title">📍 INFORMASI INTI</div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="label">Wilayah</div>
+                                <div class="value" id="info-region">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">Kota</div>
+                                <div class="value" id="info-city">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">Altitude</div>
+                                <div class="value" id="info-lat">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">Longetitude</div>
+                                <div class="value" id="info-lon">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">ISP</div>
+                                <div class="value" id="info-isp">-</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="label">Zona Waktu</div>
+                                <div class="value" id="info-timezone">-</div>
+                            </div>
+                        </div>
+                        <div class="info-grid single" style="margin-top:8px;">
+                            <div class="info-item">
+                                <div class="label">ASN</div>
+                                <div class="value" id="info-asn">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol -->
+                    <div class="btn-row">
+                        <a class="btn btn-primary" id="btnMaps" href="#" target="_blank">
+                            🗺️ Google Maps
+                        </a>
+                        <button class="btn btn-outline" onclick="resetHasil()">
+                            ✕ Tutup
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // ============ RECAPTCHA SLIDER ============
+        const sliderContainer = document.getElementById('sliderContainer');
+        const sliderBg = document.getElementById('sliderBg');
+        const sliderThumb = document.getElementById('sliderThumb');
+        const sliderText = document.getElementById('sliderText');
+        const captchaCard = document.getElementById('captchaCard');
+        const captchaStatus = document.getElementById('captchaStatus');
+        const mainContent = document.getElementById('mainContent');
+        const headerSubtitle = document.getElementById('headerSubtitle');
+        const toastContainer = document.getElementById('toastContainer');
+
+        let isDragging = false;
+        let startX = 0;
+        let thumbStartLeft = 0;
+        let maxLeft = 0;
+        let currentLeft = 4;
+        let unlocked = false;
+
+        function initSlider() {
+            const containerWidth = sliderContainer.clientWidth;
+            const thumbWidth = sliderThumb.clientWidth;
+            maxLeft = containerWidth - thumbWidth - 8;
+            sliderThumb.style.left = '4px';
+            sliderBg.style.width = '0%';
+            sliderText.style.opacity = '1';
+            currentLeft = 4;
+            unlocked = false;
+            sliderThumb.querySelector('i').className = 'fas fa-chevron-right';
+            sliderThumb.querySelector('i').style.color = 'var(--accent)';
+        }
+
+        function updateSlider(left) {
+            left = Math.max(4, Math.min(left, maxLeft));
+            currentLeft = left;
+            sliderThumb.style.left = left + 'px';
+            
+            const progress = ((left - 4) / (maxLeft - 4)) * 100;
+            sliderBg.style.width = progress + '%';
+            sliderText.style.opacity = Math.max(0, 1 - (progress / 70));
+            
+            if (progress > 85) {
+                sliderThumb.querySelector('i').className = 'fas fa-check';
+                sliderThumb.querySelector('i').style.color = '#10b981';
+            } else {
+                sliderThumb.querySelector('i').className = 'fas fa-chevron-right';
+                sliderThumb.querySelector('i').style.color = 'var(--accent)';
+            }
+            
+            if (progress >= 99 && !unlocked) {
+                unlockSuccess();
+            }
+        }
+
+        function unlockSuccess() {
+            unlocked = true;
+            
+            // Vibrate
+            if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+            
+            // Update slider visual
+            sliderBg.style.width = '100%';
+            sliderBg.style.background = 'linear-gradient(90deg, rgba(16,185,129,0.3), rgba(16,185,129,0.5))';
+            sliderContainer.style.borderColor = 'var(--green)';
+            sliderThumb.querySelector('i').className = 'fas fa-check';
+            sliderThumb.querySelector('i').style.color = '#10b981';
+            sliderText.style.opacity = '0';
+            
+            // Update status
+            captchaStatus.innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> <span style="color:#10b981;">✅ Verifikasi berhasil!</span>';
+            
+            // Show toast
+            showToast('✅ Verifikasi berhasil! Akses dibuka.');
+            
+            // Sembunyikan captcha card setelah animasi
+            setTimeout(() => {
+                captchaCard.classList.add('hidden');
+                headerSubtitle.textContent = 'Informasi lengkap IP Address';
+                
+                // Tampilkan main content
+                setTimeout(() => {
+                    mainContent.classList.add('active');
+                    mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 200);
+            }, 600);
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = msg;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Mouse Events
+        sliderThumb.addEventListener('mousedown', (e) => {
+            if (unlocked) return;
+            isDragging = true;
+            sliderThumb.style.transition = 'none';
+            sliderBg.style.transition = 'none';
+            startX = e.clientX;
+            thumbStartLeft = currentLeft;
+            sliderThumb.style.boxShadow = '0 8px 25px rgba(99,102,241,0.5)';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging || unlocked) return;
+            e.preventDefault();
+            updateSlider(thumbStartLeft + (e.clientX - startX));
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            sliderThumb.style.transition = 'left 0.3s cubic-bezier(0.25,0.8,0.25,1.2)';
+            sliderBg.style.transition = 'width 0.3s ease';
+            sliderThumb.style.boxShadow = '0 4px 15px rgba(0,0,0,0.4)';
+            
+            if (!unlocked) {
+                updateSlider(4);
+                sliderThumb.querySelector('i').className = 'fas fa-chevron-right';
+                sliderThumb.querySelector('i').style.color = 'var(--accent)';
+                sliderText.style.opacity = '1';
+            }
+        });
+
+        // Touch Events
+        sliderThumb.addEventListener('touchstart', (e) => {
+            if (unlocked) return;
+            isDragging = true;
+            sliderThumb.style.transition = 'none';
+            sliderBg.style.transition = 'none';
+            startX = e.touches[0].clientX;
+            thumbStartLeft = currentLeft;
+            sliderThumb.style.boxShadow = '0 8px 25px rgba(99,102,241,0.5)';
+        }, { passive: false });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging || unlocked) return;
+            e.preventDefault();
+            updateSlider(thumbStartLeft + (e.touches[0].clientX - startX));
+        }, { passive: false });
+
+        document.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            sliderThumb.style.transition = 'left 0.3s cubic-bezier(0.25,0.8,0.25,1.2)';
+            sliderBg.style.transition = 'width 0.3s ease';
+            sliderThumb.style.boxShadow = '0 4px 15px rgba(0,0,0,0.4)';
+            
+            if (!unlocked) {
+                updateSlider(4);
+                sliderThumb.querySelector('i').className = 'fas fa-chevron-right';
+                sliderThumb.querySelector('i').style.color = 'var(--accent)';
+                sliderText.style.opacity = '1';
+            }
+        });
+
+        // ============ DEVICE INFO ============
+        function getDeviceInfo() {
+            const ua = navigator.userAgent;
+            let platform = 'Unknown';
+            let os = 'Unknown';
+            let browser = 'Unknown';
+
+            if (/Android/.test(ua)) platform = 'Android';
+            else if (/iPhone|iPad|iPod/.test(ua)) platform = 'iOS';
+            else if (/Windows/.test(ua)) platform = 'Windows';
+            else if (/Mac/.test(ua)) platform = 'macOS';
+            else if (/Linux/.test(ua)) platform = 'Linux';
+
+            if (/Windows NT 10/.test(ua)) os = 'Windows 10/11';
+            else if (/Windows NT 6.3/.test(ua)) os = 'Windows 8.1';
+            else if (/Windows NT 6.2/.test(ua)) os = 'Windows 8';
+            else if (/Windows NT 6.1/.test(ua)) os = 'Windows 7';
+            else if (/Mac OS X 10_15/.test(ua)) os = 'macOS Catalina+';
+            else if (/Mac OS X/.test(ua)) os = 'macOS';
+            else if (/Android (\d+)/.test(ua)) os = 'Android ' + ua.match(/Android (\d+)/)[1];
+            else if (/iPhone OS (\d+)/.test(ua)) os = 'iOS ' + ua.match(/iPhone OS (\d+)/)[1].replace(/_/g, '.');
+            else if (/Linux/.test(ua)) os = 'Linux';
+
+            if (/Edg/.test(ua)) browser = 'Microsoft Edge';
+            else if (/Chrome/.test(ua) && /Google Inc/.test(navigator.vendor || '')) browser = 'Google Chrome';
+            else if (/Chrome/.test(ua)) browser = 'Chromium Browser';
+            else if (/Firefox/.test(ua)) browser = 'Mozilla Firefox';
+            else if (/Safari/.test(ua) && !/Chrome/.test(ua)) browser = 'Apple Safari';
+            else if (/OPR|Opera/.test(ua)) browser = 'Opera';
+            else if (/SamsungBrowser/.test(ua)) browser = 'Samsung Browser';
+
+            return { platform, os, browser, ua };
+        }
+
+        // ============ FLAG ============
+        function getFlagUrl(countryCode) {
+            if (!countryCode) return null;
+            return `https://flagcdn.com/w160/${countryCode.toLowerCase()}.png`;
+        }
+        function getFlagEmoji(countryCode) {
+            if (!countryCode) return '🏳️';
+            try {
+                return String.fromCodePoint(...countryCode.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0)));
+            } catch { return '🏳️'; }
+        }
+
+        // ============ ERROR ============
+        function showError(msg) {
+            const el = document.getElementById('errorMsg');
+            el.textContent = '❌ ' + msg;
+            el.classList.add('active');
+            setTimeout(() => el.classList.remove('active'), 4000);
+        }
+
+        // ============ LOADING ============
+        function showLoading() {
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('resultCard').classList.remove('active');
+            document.getElementById('errorMsg').classList.remove('active');
+        }
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('active');
+        }
+
+        // ============ FETCH IP ============
+        async function fetchIPData(ip) {
+            showLoading();
+            
+            try {
+                const response = await fetch(`https://ipapi.co/${ip}/json/`);
+                if (!response.ok) throw new Error('Gagal terhubung');
+                const data = await response.json();
+                
+                if (data.error) return await fetchIPDataFallback(ip);
+                
+                hideLoading();
+                displayResult(data);
+                
+            } catch (err) {
+                try {
+                    return await fetchIPDataFallback(ip);
+                } catch (err2) {
+                    hideLoading();
+                    showError('Gagal mengambil data. Periksa koneksi internet.');
+                }
+            }
+        }
+
+        async function fetchIPDataFallback(ip) {
+            const response = await fetch(`https://ipinfo.io/${ip}/json`);
+            const data = await response.json();
+            if (data.error) throw new Error('IP tidak ditemukan');
+            
+            const loc = data.loc ? data.loc.split(',') : [null, null];
+            const converted = {
+                ip: data.ip,
+                city: data.city,
+                region: data.region,
+                country_name: data.country,
+                country_code: data.country,
+                org: data.org,
+                asn: data.org ? data.org.split(' ')[0] : null,
+                timezone: data.timezone,
+                latitude: loc[0],
+                longitude: loc[1],
+                postal: data.postal
+            };
+            
+            hideLoading();
+            displayResult(converted);
+        }
+
+        // ============ DISPLAY RESULT ============
+        function displayResult(data) {
+            const device = getDeviceInfo();
+            document.getElementById('info-platform').textContent = device.platform;
+            document.getElementById('info-os').textContent = device.os;
+            document.getElementById('info-browser').textContent = device.browser;
+            document.getElementById('info-ua').textContent = device.ua;
+
+            const flagCircle = document.getElementById('flagCircle');
+            if (data.country_code) {
+                const flagUrl = getFlagUrl(data.country_code);
+                const flagEmoji = getFlagEmoji(data.country_code);
+                flagCircle.innerHTML = `<img src="${flagUrl}" 
+                    alt="${data.country_name}"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=flag-emoji>${flagEmoji}</span>'"
+                    style="width:100%;height:100%;object-fit:cover;">`;
+            } else {
+                flagCircle.innerHTML = '<span class="flag-emoji">🏳️</span>';
+            }
+
+            document.getElementById('resultIP').textContent = data.ip || '-';
+            document.getElementById('resultISP').textContent = data.org || '-';
+
+            document.getElementById('info-region').textContent = data.region || data.country_name || '-';
+            document.getElementById('info-city').textContent = data.city || '-';
+            document.getElementById('info-lat').textContent = data.latitude || '-';
+            document.getElementById('info-lon').textContent = data.longitude || '-';
+            document.getElementById('info-isp').textContent = data.org || '-';
+            document.getElementById('info-timezone').textContent = data.timezone || '-';
+            document.getElementById('info-asn').textContent = data.asn || data.org || '-';
+
+            if (data.latitude && data.longitude) {
+                document.getElementById('btnMaps').href = 
+                    `https://www.google.com/maps?q=${data.latitude},${data.longitude}`;
+            }
+
+            document.getElementById('resultCard').classList.add('active');
+            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ============ FUNCTIONS ============
+        function cariIP() {
+            const ip = document.getElementById('ipInput').value.trim();
+            if (!ip) {
+                showError('Masukkan IP address terlebih dahulu!');
+                return;
+            }
+            
+            const pattern = /^(\d{1,3}\.){3}\d{1,3}$|^([0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}$/;
+            if (!pattern.test(ip)) {
+                showError('Format IP tidak valid! Contoh: 8.8.8.8');
+                return;
+            }
+            
+            fetchIPData(ip);
+        }
+
+        function quickSearch(ip) {
+            document.getElementById('ipInput').value = ip;
+            fetchIPData(ip);
+        }
+
+        async function cekIPSaya() {
+            try {
+                const res = await fetch('https://api.ipify.org?format=json');
+                const data = await res.json();
+                document.getElementById('ipInput').value = data.ip;
+                fetchIPData(data.ip);
+            } catch {
+                showError('Gagal mendeteksi IP Anda');
+            }
+        }
+
+        function resetHasil() {
+            document.getElementById('resultCard').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============ INIT ============
+        async function init() {
+            initSlider();
+            try {
+                const res = await fetch('https://api.ipify.org?format=json');
+                const data = await res.json();
+                document.getElementById('myIP').textContent = data.ip;
+            } catch {
+                document.getElementById('myIP').textContent = 'Tidak terdeteksi';
+            }
+        }
+
+        document.getElementById('ipInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') cariIP();
+        });
+
+        window.addEventListener('resize', () => {
+            if (!unlocked) initSlider();
+        });
+
+        init();
+    </script>
+</body>
+</html>
